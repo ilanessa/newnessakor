@@ -1,0 +1,435 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Любовь к Корее - Учим корейский</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- БОКОВОЕ МЕНЮ -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo">
+            <i class="fas fa-heart"></i>
+            <span data-lang="ru">Любовь к Корее</span>
+            <span data-lang="kz" style="display: none;">Кореяны сүю</span>
+            <span data-lang="en" style="display: none;">Love for Korea</span>
+        </div>
+        
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active" onclick="showPage('home')">
+                <i class="fas fa-home"></i>
+                <span data-lang="ru">Главная</span>
+                <span data-lang="kz" style="display: none;">Басты</span>
+                <span data-lang="en" style="display: none;">Home</span>
+            </a>
+            <a href="#" class="nav-item" onclick="showPage('calendar')">
+                <i class="fas fa-calendar"></i>
+                <span data-lang="ru">Календарь</span>
+                <span data-lang="kz" style="display: none;">Күнтізбе</span>
+                <span data-lang="en" style="display: none;">Calendar</span>
+            </a>
+            <a href="#" class="nav-item" onclick="showPage('lessons')">
+                <i class="fas fa-book-open"></i>
+                <span data-lang="ru">Уроки</span>
+                <span data-lang="kz" style="display: none;">Сабақтар</span>
+                <span data-lang="en" style="display: none;">Lessons</span>
+            </a>
+            <a href="#" class="nav-item" onclick="showPage('goals')">
+                <i class="fas fa-bullseye"></i>
+                <span data-lang="ru">Цели</span>
+                <span data-lang="kz" style="display: none;">Мақсаттар</span>
+                <span data-lang="en" style="display: none;">Goals</span>
+            </a>
+            <a href="#" class="nav-item" onclick="showPage('friends')">
+                <i class="fas fa-users"></i>
+                <span data-lang="ru">Друзья</span>
+                <span data-lang="kz" style="display: none;">Достар</span>
+                <span data-lang="en" style="display: none;">Friends</span>
+            </a>
+            <a href="#" class="nav-item" onclick="showPage('rewards')">
+                <i class="fas fa-trophy"></i>
+                <span data-lang="ru">Награды</span>
+                <span data-lang="kz" style="display: none;">Марапаттар</span>
+                <span data-lang="en" style="display: none;">Rewards</span>
+            </a>
+            <a href="#" class="nav-item" onclick="showPage('account')">
+                <i class="fas fa-user"></i>
+                <span data-lang="ru">Аккаунт</span>
+                <span data-lang="kz" style="display: none;">Аккаунт</span>
+                <span data-lang="en" style="display: none;">Account</span>
+            </a>
+        </nav>
+        
+        <div class="language-switcher">
+            <div class="language-title" data-lang="ru">Язык:</div>
+            <div class="language-title" data-lang="kz" style="display: none;">Тіл:</div>
+            <div class="language-title" data-lang="en" style="display: none;">Language:</div>
+            
+            <div class="language-buttons">
+                <button class="lang-btn active" onclick="changeLanguage('ru')">🇷🇺 Рус</button>
+                <button class="lang-btn" onclick="changeLanguage('kz')">🇰🇿 Қаз</button>
+                <button class="lang-btn" onclick="changeLanguage('en')">🇺🇸 Eng</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <div class="main-content">
+        <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
+        <div class="top-bar">
+            <h1 class="page-title" id="page-title">
+                <span data-lang="ru">Главная</span>
+                <span data-lang="kz" style="display: none;">Басты</span>
+                <span data-lang="en" style="display: none;">Home</span>
+            </h1>
+            
+            <div class="user-actions">
+                <button class="notification-btn" onclick="toggleNotifications()">
+                    <i class="fas fa-bell"></i>
+                </button>
+                <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- СТРАНИЦА ГЛАВНАЯ -->
+        <div id="home-page" class="page">
+            <div class="welcome-card">
+                <div class="hamster-avatar" id="hamster">🐹</div>
+                <div class="welcome-text" id="welcome-text">
+                    <span data-lang="ru">Давай учить корейский, и сегодня отличный день для урока!</span>
+                    <span data-lang="kz" style="display: none;">Корей тілін үйренейік, бүгін сабақ үшін керемет күн!</span>
+                    <span data-lang="en" style="display: none">Let's learn Korean, and today is a great day for a lesson!</span>
+                </div>
+                
+                <button class="action-button" onclick="startRandomLesson()">
+                    <i class="fas fa-play-circle"></i>
+                    <span data-lang="ru">Начать урок</span>
+                    <span data-lang="kz" style="display: none;">Сабақты бастау</span>
+                    <span data-lang="en" style="display: none">Start Lesson</span>
+                </button>
+            </div>
+            
+            <h2 class="section-title">
+                <span data-lang="ru">Ваша статистика</span>
+                <span data-lang="kz" style="display: none;">Сіздің статистикаңыз</span>
+                <span data-lang="en" style="display: none">Your Statistics</span>
+            </h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-value" id="lessons-done">12</div>
+                    <div class="stat-label">
+                        <span data-lang="ru">Пройденные уроки</span>
+                        <span data-lang="kz" style="display: none;">Өтілген сабақтар</span>
+                        <span data-lang="en" style="display: none">Lessons Completed</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="stat-value" id="streak-days">7</div>
+                    <div class="stat-label">
+                        <span data-lang="ru">Дней подряд</span>
+                        <span data-lang="kz" style="display: none;">Үздіксіз күндер</span>
+                        <span data-lang="en" style="display: none">Day Streak</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-value" id="total-points">850</div>
+                    <div class="stat-label">
+                        <span data-lang="ru">Баллы</span>
+                        <span data-lang="kz" style="display: none;">Ұпайлар</span>
+                        <span data-lang="en" style="display: none">Points</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-value" id="study-time">15ч 30м</div>
+                    <div class="stat-label">
+                        <span data-lang="ru">Время обучения</span>
+                        <span data-lang="kz" style="display: none;">Оқу уақыты</span>
+                        <span data-lang="en" style="display: none">Study Time</span>
+                    </div>
+                </div>
+            </div>
+            
+            <h2 class="section-title">
+                <span data-lang="ru">Недавняя активность</span>
+                <span data-lang="kz" style="display: none;">Соңғы белсенділік</span>
+                <span data-lang="en" style="display: none">Recent Activity</span>
+            </h2>
+            
+            <div class="activity-feed" id="activity-feed">
+                <!-- Активность загружается через JS -->
+            </div>
+        </div>
+        
+        <!-- СТРАНИЦА КАЛЕНДАРЬ -->
+        <div id="calendar-page" class="page" style="display: none;">
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <h2 class="section-title">
+                        <span data-lang="ru">Календарь прогресса</span>
+                        <span data-lang="kz" style="display: none;">Прогресс күнтізбесі</span>
+                        <span data-lang="en" style="display: none">Progress Calendar</span>
+                    </h2>
+                    <div class="calendar-navigation">
+                        <button onclick="prevMonth()" class="nav-button">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <h3 id="current-month">Март 2024</h3>
+                        <button onclick="nextMonth()" class="nav-button">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="calendar-weekdays">
+                    <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div>
+                </div>
+                
+                <div id="calendar" class="calendar-grid">
+                    <!-- Календарь генерируется через JS -->
+                </div>
+            </div>
+            
+            <div class="legend-container">
+                <h3>
+                    <span data-lang="ru">Легенда календаря</span>
+                    <span data-lang="kz" style="display: none;">Күнтізбе аңыздары</span>
+                    <span data-lang="en" style="display: none">Calendar Legend</span>
+                </h3>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: var(--primary);"></div>
+                        <span data-lang="ru">Урок пройден</span>
+                        <span data-lang="kz" style="display: none;">Сабақ өтілді</span>
+                        <span data-lang="en" style="display: none">Lesson completed</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: var(--secondary);"></div>
+                        <span data-lang="ru">Сегодня</span>
+                        <span data-lang="kz" style="display: none;">Бүгін</span>
+                        <span data-lang="en" style="display: none">Today</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #d1d5db;"></div>
+                        <span data-lang="ru">Будущие дни</span>
+                        <span data-lang="kz" style="display: none;">Болашақ күндер</span>
+                        <span data-lang="en" style="display: none">Future days</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- СТРАНИЦА УРОКИ -->
+        <div id="lessons-page" class="page" style="display: none;">
+            <h2 class="section-title">
+                <span data-lang="ru">Уроки корейского языка</span>
+                <span data-lang="kz" style="display: none;">Корей тілі сабақтары</span>
+                <span data-lang="en" style="display: none">Korean Language Lessons</span>
+            </h2>
+            <p class="section-subtitle">
+                <span data-lang="ru">Выберите раздел для изучения</span>
+                <span data-lang="kz" style="display: none;">Оқу үшін бөлімді таңдаңыз</span>
+                <span data-lang="en" style="display: none">Select a section to study</span>
+            </p>
+            
+            <div class="lessons-container">
+                <!-- Уроки загружаются через JS -->
+            </div>
+        </div>
+        
+        <!-- СТРАНИЦА ЦЕЛИ -->
+        <div id="goals-page" class="page" style="display: none;">
+            <div class="goals-container">
+                <h2 class="section-title">
+                    <span data-lang="ru">Мои цели</span>
+                    <span data-lang="kz" style="display: none;">Менің мақсаттарым</span>
+                    <span data-lang="en" style="display: none">My Goals</span>
+                </h2>
+                
+                <div class="goal-card">
+                    <div class="goal-header">
+                        <h3>
+                            <span data-lang="ru">Цель на месяц</span>
+                            <span data-lang="kz" style="display: none;">Айлық мақсат</span>
+                            <span data-lang="en" style="display: none">Monthly Goal</span>
+                        </h3>
+                        <div class="goal-progress">65%</div>
+                    </div>
+                    <p>
+                        <span data-lang="ru">Выучить 50 новых слов</span>
+                        <span data-lang="kz" style="display: none;">50 жаңа сөзді үйрену</span>
+                        <span data-lang="en" style="display: none">Learn 50 new words</span>
+                    </p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 65%"></div>
+                    </div>
+                    <div class="goal-stats">
+                        <span>32/50 слов</span>
+                        <span>12 дней осталось</span>
+                    </div>
+                </div>
+                
+                <button class="add-goal-button">
+                    <i class="fas fa-plus"></i>
+                    <span data-lang="ru">Добавить новую цель</span>
+                    <span data-lang="kz" style="display: none;">Жаңа мақсат қосу</span>
+                    <span data-lang="en" style="display: none">Add New Goal</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- СТРАНИЦА ДРУЗЬЯ -->
+        <div id="friends-page" class="page" style="display: none;">
+            <h2 class="section-title">
+                <span data-lang="ru">Друзья и лидерборд</span>
+                <span data-lang="kz" style="display: none;">Достар және лидерборд</span>
+                <span data-lang="en" style="display: none">Friends & Leaderboard</span>
+            </h2>
+            
+            <div class="leaderboard">
+                <div class="leaderboard-item first">
+                    <div class="rank">1</div>
+                    <div class="user">Алия (Вы)</div>
+                    <div class="points">850 баллов</div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="rank">2</div>
+                    <div class="user">Дамир</div>
+                    <div class="points">720 баллов</div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="rank">3</div>
+                    <div class="user">Айгерим</div>
+                    <div class="points">690 баллов</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- СТРАНИЦА НАГРАДЫ -->
+        <div id="rewards-page" class="page" style="display: none;">
+            <h2 class="section-title">
+                <span data-lang="ru">Мои награды</span>
+                <span data-lang="kz" style="display: none;">Менің марапаттарым</span>
+                    <span data-lang="en" style="display: none">My Rewards</span>
+            </h2>
+            
+            <div class="rewards-grid">
+                <div class="reward-card achieved">
+                    <div class="reward-icon">🥇</div>
+                    <h4>
+                        <span data-lang="ru">Первые шаги</span>
+                        <span data-lang="kz" style="display: none;">Алғашқы қадамдар</span>
+                        <span data-lang="en" style="display: none">First Steps</span>
+                    </h4>
+                    <p>
+                        <span data-lang="ru">Пройдите первый урок</span>
+                        <span data-lang="kz" style="display: none;">Бірінші сабақты өтіңіз</span>
+                        <span data-lang="en" style="display: none">Complete first lesson</span>
+                    </p>
+                </div>
+                
+                <div class="reward-card achieved">
+                    <div class="reward-icon">🔥</div>
+                    <h4>
+                        <span data-lang="ru">Неделя обучения</span>
+                        <span data-lang="kz" style="display: none;">Оқу аптасы</span>
+                        <span data-lang="en" style="display: none">Week of Learning</span>
+                    </h4>
+                    <p>
+                        <span data-lang="ru">7 дней подряд</span>
+                        <span data-lang="kz" style="display: none;">7 күн үздіксіз</span>
+                        <span data-lang="en" style="display: none">7 days in a row</span>
+                    </p>
+                </div>
+                
+                <div class="reward-card">
+                    <div class="reward-icon">📚</div>
+                    <h4>
+                        <span data-lang="ru">Мастер хангыля</span>
+                        <span data-lang="kz" style="display: none;">Хангыль шебері</span>
+                        <span data-lang="en" style="display: none">Hangul Master</span>
+                    </h4>
+                    <p>
+                        <span data-lang="ru">Выучите все буквы</span>
+                        <span data-lang="kz" style="display: none;">Барлық әріптерді үйреніңіз</span>
+                        <span data-lang="en" style="display: none">Learn all letters</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- СТРАНИЦА АККАУНТ -->
+        <div id="account-page" class="page" style="display: none;">
+            <div class="account-container">
+                <div class="profile-card">
+                    <div class="profile-avatar">А</div>
+                    <div class="profile-info">
+                        <h3>Алия</h3>
+                        <p>Уровень: <strong>Начинающий</strong></p>
+                        <p>Присоединилась: Март 2024</p>
+                    </div>
+                </div>
+                
+                <div class="account-settings">
+                    <h3>
+                        <span data-lang="ru">Настройки</span>
+                        <span data-lang="kz" style="display: none;">Параметрлер</span>
+                        <span data-lang="en" style="display: none">Settings</span>
+                    </h3>
+                    
+                    <div class="setting-item">
+                        <span>
+                            <span data-lang="ru">Уведомления</span>
+                            <span data-lang="kz" style="display: none;">Хабарландырулар</span>
+                            <span data-lang="en" style="display: none">Notifications</span>
+                        </span>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <span>
+                            <span data-lang="ru">Ежедневные напоминания</span>
+                            <span data-lang="kz" style="display: none;">Күнделікті еске салулар</span>
+                            <span data-lang="en" style="display: none">Daily Reminders</span>
+                        </span>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- КНОПКА МЕНЮ ДЛЯ МОБИЛКИ -->
+    <button class="menu-toggle" id="menu-toggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <!-- Подключаем JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
